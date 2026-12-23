@@ -1,0 +1,44 @@
+/* Kit de site: movimento (Emil) + pedido e dúvidas (Elaya). Só comportamento: cor, fonte e forma são da marca.
+   Uso em LEIA.md. Sem JS ou com "reduzir movimento", tudo aparece pronto. */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)}
+a,button,summary,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* toque: afunda rápido, volta suave */
+[data-btn]{transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease}
+[data-btn]:active{transform:scale(.97);transition-duration:100ms}
+/* abertura da página: pôr data-abre="0..5" nos blocos do topo, em ordem */
+@keyframes k-sobe{from{opacity:0;transform:translateY(28px)}}
+@keyframes k-some{from{opacity:0}}
+[data-abre]{animation:k-sobe 700ms var(--ease-out) backwards}
+[data-abre="1"]{animation-delay:70ms}[data-abre="2"]{animation-delay:130ms}[data-abre="3"]{animation-delay:180ms}
+[data-abre="4"]{animation-delay:250ms}[data-abre="5"]{animation-delay:310ms}
+/* ao rolar: "wait" = antes, "in" = chegando; o estado normal é o final */
+[data-entra="foto"] .pic{overflow:hidden;clip-path:inset(0)}
+[data-entra="foto"].wait .pic{clip-path:inset(0 0 100% 0)}
+[data-entra="foto"].wait .pic img{transform:scale(1.1)}
+[data-entra="foto"].in .pic{transition:clip-path 800ms var(--ease-in-out)}
+[data-entra="foto"].in .pic img{transition:transform 1100ms var(--ease-out) 150ms}
+[data-entra="sobe"].wait{opacity:0;transform:translateY(24px)}
+[data-entra="sobe"].in{transition:opacity 600ms var(--ease-out),transform 600ms var(--ease-out)}
+/* frase da casa: acende palavra por palavra */
+.k-p{transition:opacity 500ms var(--ease-out)}.k-p.off{opacity:.3}
+/* pedido: opções são checkbox de verdade, escondido só aos olhos */
+[data-pedido] input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px}
+[data-pedido] label:has(input[type=checkbox]){position:relative;cursor:pointer;min-height:48px;transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease}
+[data-pedido] label:has(input[type=checkbox]):active{transform:scale(.97);transition-duration:100ms}
+[data-pedido] input[type=text]{font-size:max(16px,1em);width:100%;min-height:48px}
+/* dúvidas */
+summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4em;line-height:1;width:1em;margin-right:.25em;text-align:center;flex:none;transition:transform 200ms var(--ease-out)}
+details[open]>summary::after{transform:rotate(45deg)}
+/* celular: um botão de pedir por vez */
+@media (max-width:900px){
+ [data-botao-topo]{transition:transform 220ms var(--ease-out),opacity 220ms var(--ease-out),visibility 0s}
+ [data-botao-topo].off{opacity:0;visibility:hidden;transform:translateY(-8px);transition:transform 140ms var(--ease-out),opacity 140ms var(--ease-out),visibility 0s 140ms}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ [data-abre]{animation:k-some 200ms}
+ [data-btn]:active,[data-pedido] label:active,[data-botao-topo].off{transform:none!important}
+ summary::after{transition:none}
+}
